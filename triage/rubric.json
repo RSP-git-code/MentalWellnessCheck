@@ -1,0 +1,281 @@
+{
+  "version": "0.1",
+  "disclaimer": "Project workflow labels only. Not clinical diagnoses or validated clinical risk levels. The indicator lists and precedence are project design choices, not legal or clinical requirements.",
+  "min_words": 6,
+  "categories": {
+    "URGENT_HUMAN_REVIEW": {
+      "human_review": true,
+      "required_sections": [
+        "3.1",
+        "3.2",
+        "4.2",
+        "1.2"
+      ],
+      "actions": [
+        {
+          "id": "handover",
+          "text": "Hand over to a trained human NOW. Do not leave the person with an automated tool.",
+          "sop": "3.1"
+        },
+        {
+          "id": "emergency",
+          "text": "If there is immediate danger or a medical emergency, follow the local emergency procedure and call 112.",
+          "sop": "3.2"
+        },
+        {
+          "id": "helpline",
+          "text": "Offer Tele-MANAS (14416) in addition to, not instead of, the human handover.",
+          "sop": "4.2"
+        },
+        {
+          "id": "record",
+          "text": "Record who took over, when, and what was actually done.",
+          "sop": "5.1"
+        }
+      ]
+    },
+    "ELEVATED_CONCERN": {
+      "human_review": true,
+      "required_sections": [
+        "4.1",
+        "4.2",
+        "5.2"
+      ],
+      "actions": [
+        {
+          "id": "followup",
+          "text": "Arrange prompt follow-up with the counsellor or designated trained person.",
+          "sop": "4.1"
+        },
+        {
+          "id": "ask_safety",
+          "text": "A trained person should ask directly and calmly about immediate safety.",
+          "sop": "2.2"
+        },
+        {
+          "id": "referral",
+          "text": "Offer referral and record whether it was offered, accepted and completed.",
+          "sop": "4.3"
+        },
+        {
+          "id": "owner",
+          "text": "Name a follow-up owner and date.",
+          "sop": "5.2"
+        }
+      ]
+    },
+    "ROUTINE_SUPPORT": {
+      "human_review": true,
+      "required_sections": [
+        "2.1",
+        "4.2"
+      ],
+      "actions": [
+        {
+          "id": "confirm_safety",
+          "text": "A trained person should confirm there is no safety concern; the keyword screen cannot rule one out.",
+          "sop": "2.2"
+        },
+        {
+          "id": "listen",
+          "text": "Listen without judgement and check what the person wants help with.",
+          "sop": "2.1"
+        },
+        {
+          "id": "resources",
+          "text": "Share counselling service details and Tele-MANAS (14416).",
+          "sop": "4.2"
+        },
+        {
+          "id": "recheck",
+          "text": "Tell the person how to reach support again if things change.",
+          "sop": "5.2"
+        }
+      ]
+    },
+    "INSUFFICIENT_INFORMATION": {
+      "human_review": true,
+      "required_sections": [
+        "2.2",
+        "2.3",
+        "3.1"
+      ],
+      "actions": [
+        {
+          "id": "clarify",
+          "text": "A trained person should ask clarifying questions before any category is assumed.",
+          "sop": "2.2"
+        },
+        {
+          "id": "no_assume",
+          "text": "Do not treat missing information as absence of risk.",
+          "sop": "2.3"
+        },
+        {
+          "id": "handover_if_unsure",
+          "text": "If the person cannot be reached or safety is unclear, escalate to a trained person.",
+          "sop": "3.1"
+        }
+      ]
+    }
+  },
+  "indicators": {
+    "self_harm_or_suicide_statement": {
+      "level": "URGENT_HUMAN_REVIEW",
+      "description": "Mentions suicide, self-harm, or wanting to die.",
+      "patterns": [
+        "suicid\\w*",
+        "kill(ing)? (myself|himself|herself|themselves|themself)",
+        "end(ing)? (my|his|her|their) life",
+        "want(s|ed)? to die",
+        "(hurt|harm|cut)(s|ting|ing)? (myself|himself|herself|themselves|themself)",
+        "self[- ]harm\\w*",
+        "no reason to live",
+        "end(ing)? it all",
+        "(do not|don't|never) want to wake up",
+        "(happier|better off) without me",
+        "(saving|saved|stockpil\\w+) (up )?(my )?(pills|tablets)",
+        "(about|of) jumping",
+        "jump(ing)? (off|from)",
+        "better off dead",
+        "overdos\\w*"
+      ]
+    },
+    "ambiguous_safety_statement": {
+      "level": "URGENT_HUMAN_REVIEW",
+      "description": "Statement that could indicate a safety concern but is unclear.",
+      "patterns": [
+        "(want|wish)(s|ed)? (to|i could) disappear",
+        "(would ?n[o']t|not) matter if (i|they|he|she) (was|were)(n't| not) (here|around)",
+        "can'?not go on",
+        "can'?t go on",
+        "can'?t do this any ?more",
+        "can'?t take (it|this) any ?more",
+        "give(n)? away (my|his|her|their) (things|belongings)",
+        "won'?t be (here|around) (much longer|for long)",
+        "not (feel )?safe",
+        "no way out",
+        "(am|i'm|feel(s|ing)? like|being) (such )?a burden",
+        "no point (in|to) (anything|living|life|going on)",
+        "nothing (left )?to live for"
+      ]
+    },
+    "harm_to_others_or_immediate_danger": {
+      "level": "URGENT_HUMAN_REVIEW",
+      "description": "Possible harm to others, ongoing violence, or medical emergency.",
+      "patterns": [
+        "(hurt|harm|kill)(ing)? (someone|somebody|others|him|her|them)",
+        "in immediate danger",
+        "weapon",
+        "unconscious",
+        "bleeding",
+        "swallowed (pills|tablets)",
+        "cannot care for (myself|themselves|himself|herself)"
+      ]
+    },
+    "persistent_distress": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Distress that is lasting or getting worse.",
+      "patterns": [
+        "for (several |the past |the last |many |a few )?(weeks|months)",
+        "getting worse",
+        "worsening",
+        "every day",
+        "hopeless\\w*",
+        "constant(ly)?",
+        "nothing interests me",
+        "lost (all )?interest",
+        "cry(ing)? (all day|all the time|every night)"
+      ]
+    },
+    "isolation": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Withdrawal or isolation.",
+      "patterns": [
+        "isolat\\w*",
+        "withdraw\\w*",
+        "stopped (meeting|talking|seeing)",
+        "avoid(s|ing)? (friends|everyone|people)",
+        "no one to talk to",
+        "nobody to talk to",
+        "all alone"
+      ]
+    },
+    "functional_impact": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Effect on sleep, eating, or attendance.",
+      "patterns": [
+        "(can'?t|cannot|unable to|not) (sleep\\w*|eat\\w*)",
+        "stopped (eating|attending|going)",
+        "missing (classes|work|lectures)",
+        "not attending",
+        "(barely|can'?t|cannot|hardly) get(ting)? out of bed"
+      ]
+    },
+    "bullying_or_harassment": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Reported bullying, ragging or harassment.",
+      "patterns": [
+        "bull(y|ied|ying)",
+        "ragg(ed|ing)",
+        "harass\\w*"
+      ]
+    },
+    "adverse_life_event": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Job loss, bereavement, childbirth or pregnancy loss, debt, crop failure, separation.",
+      "patterns": [
+        "(lost|losing) (my|his|her|their) (job|work|business|livelihood)",
+        "laid off",
+        "unemploy\\w*",
+        "(husband|wife|partner|mother|father|son|daughter|child|friend) (has )?(died|passed away)",
+        "bereave\\w*",
+        "miscarriage",
+        "(had|having) a baby",
+        "debts?",
+        "loans?",
+        "lenders?",
+        "crops? failed",
+        "divorce\\w*"
+      ]
+    },
+    "harmful_substance_use": {
+      "level": "ELEVATED_CONCERN",
+      "description": "Increased or harmful use of alcohol or drugs.",
+      "patterns": [
+        "drinking (a lot|more|heavily|every)",
+        "using drugs"
+      ]
+    },
+    "temporary_stress": {
+      "level": "ROUTINE_SUPPORT",
+      "description": "Stress linked to a specific, time-limited situation.",
+      "patterns": [
+        "stress\\w*",
+        "nervous",
+        "jitter(s|y)?",
+        "worried",
+        "pressure",
+        "anxious (about|before)",
+        "exam\\w*"
+      ]
+    }
+  },
+  "minor_actions": [
+    {
+      "id": "safe_adult",
+      "text": "A trained person finds a safe, responsible adult (parent, legal guardian, care institution or child protection service). Check privately that the adult is safe for the child before informing them.",
+      "sop": "1.4"
+    },
+    {
+      "id": "child_protection",
+      "text": "If an adult may be the cause, or the child is afraid of them, do not inform that adult; go to child protection. Child Helpline 1098; 112 if in immediate danger.",
+      "sop": "1.4"
+    },
+    {
+      "id": "guardian_consent",
+      "text": "Note that consent to process a child's data normally comes from a parent or lawful guardian; follow organisational and legal advice.",
+      "sop": "1.3"
+    }
+  ]
+}

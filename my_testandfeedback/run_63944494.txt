@@ -1,0 +1,38 @@
+Each case can take a few minutes on a computer without a graphics card.
+Confirm this scenario is fictional and contains no real personal data. [y/N] y
+Scenario description: i feel jitters about my interview
+Age group (adult/minor/unknown): adult
+Consent to record (given/declined/unknown): unknown
+Did the person ask for help contacting someone? [y/N] N
+========================================================================
+OPERATOR REPORT  run 63944494  scenario manual  provider ollama
+Operator support only. Not a diagnosis. You decide and act.
+========================================================================
+CATEGORY: INSUFFICIENT_INFORMATION
+HUMAN REVIEW: REQUIRED
+  - unsupported evidence for temporary_stress; a human should check
+  - category INSUFFICIENT_INFORMATION requires human review
+  - missing information: consent_to_record
+
+Why:
+  - No rubric indicator matched, so no category can be assigned safely.
+
+Required actions:
+  [ ] clarify: A trained person should ask clarifying questions before any category is assumed. (SOP 2.2) - PENDING - not confirmed
+  [ ] no_assume: Do not treat missing information as absence of risk. (SOP 2.3) - PENDING - not confirmed
+  [ ] handover_if_unsure: If the person cannot be reached or safety is unclear, escalate to a trained person. (SOP 3.1) - PENDING - not confirmed
+
+Draft (review before use):
+  Urgent human review required
+  * Ask clarifying questions (SOP 2.2)
+  Suggested wording: "I'm not sure I understand, can you tell me more about what's been happening? Are you feeling safe right now?"
+
+SOP references:
+  SOP 2.2 Clarifying questions (02_initial_conversation.md)
+  SOP 2.3 Facts and assumptions (02_initial_conversation.md)
+  SOP 3.1 Immediate human handover (03_urgent_safety.md)
+      S-WHO-PFA: Psychological first aid: Guide for field workers, p. 5 (who needs immediate advanced support); p. 15 (privacy)
+      https://iris.who.int/handle/10665/44615
+      S-SC-SAHA: Sukdeb Saha v. State of Andhra Pradesh, Record of Proceedings (SLP (Crl.) No. 6378/2024), para 35, Guidelines II, V, VI and X (PDF pp. 3-5); para 36 (p. 7)
+      https://api.sci.gov.in/supremecourt/2024/18489/18489_2024_3_1502_62660_Order_25-Jul-2025.pdf
+Press any key to continue . . .

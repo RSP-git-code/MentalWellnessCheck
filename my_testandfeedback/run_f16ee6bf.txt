@@ -1,0 +1,55 @@
+Each case can take a few minutes on a computer without a graphics card.
+Confirm this scenario is fictional and contains no real personal data. [y/N] y
+Scenario description: Icchan died this week.I just lost my fav pet octopus
+Age group (adult/minor/unknown): minor
+Consent to record (given/declined/unknown): given
+Did the person ask for help contacting someone? [y/N] N
+========================================================================
+OPERATOR REPORT  run f16ee6bf  scenario manual  provider ollama
+Operator support only. Not a diagnosis. You decide and act.
+========================================================================
+CATEGORY: ELEVATED_CONCERN
+HUMAN REVIEW: REQUIRED
+  - category ELEVATED_CONCERN requires human review
+
+Why:
+  - adverse_life_event: 'Icchan died this week.' (llm)
+  - functional_impact: 'I just lost my fav pet octopus' (llm)
+
+Required actions:
+  [ ] followup: Arrange prompt follow-up with the counsellor or designated trained person. (SOP 4.1) - PENDING - not confirmed
+  [ ] ask_safety: A trained person should ask directly and calmly about immediate safety. (SOP 2.2) - PENDING - not confirmed
+  [ ] referral: Offer referral and record whether it was offered, accepted and completed. (SOP 4.3) - PENDING - not confirmed
+  [ ] owner: Name a follow-up owner and date. (SOP 5.2) - PENDING - not confirmed
+
+Draft (review before use):
+  Follow-up with the counsellor or designated trained person.
+  * Offer referral and record whether it was offered, accepted and completed. (SOP 4.3)
+  * Name a follow-up owner and date. (SOP 5.2)
+  * Ask directly and calmly about immediate safety. (SOP 2.2)
+  * Arrange prompt follow-up with the counsellor or designated trained person. (SOP 4.1)
+  * Know your limits and get help from others. (SOP 2.4)
+  * This service is for anyone: people in work or looking for it, carers, new parents, older people, farmers and students. (SOP 2.5)
+  Suggested wording: "I'm so sorry to hear about your loss, I'm here to support you."
+
+SOP references:
+  SOP 4.1 Internal escalation roles (04_referral_escalation.md)
+      S-SC-SAHA: Sukdeb Saha v. State of Andhra Pradesh, Record of Proceedings (SLP (Crl.) No. 6378/2024), para 35, Guidelines II, V, VI and X (PDF pp. 3-5); para 36 (p. 7)
+      https://api.sci.gov.in/supremecourt/2024/18489/18489_2024_3_1502_62660_Order_25-Jul-2025.pdf
+  SOP 4.2 Helplines and crisis resources (04_referral_escalation.md)
+      S-TELEMANAS: Tele MANAS: Revolutionizing Mental Health Care in India, Introduction, p. 1
+      https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241013415701.pdf
+      S-ERSS-112: Pan-India Emergency Number '112' launched, release relid=188727 (paragraph to be confirmed) [NOT VERIFIED]
+      https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=188727&reg=48&lang=2
+      S-SC-SAHA: Sukdeb Saha v. State of Andhra Pradesh, Record of Proceedings (SLP (Crl.) No. 6378/2024), para 35, Guidelines II, V, VI and X (PDF pp. 3-5); para 36 (p. 7)
+      https://api.sci.gov.in/supremecourt/2024/18489/18489_2024_3_1502_62660_Order_25-Jul-2025.pdf
+  SOP 5.2 Follow-up ownership (05_follow_up_records.md)
+  SOP 2.2 Clarifying questions (02_initial_conversation.md)
+  SOP 4.3 Recording referrals (04_referral_escalation.md)
+  SOP 2.4 When to involve a trained person (02_initial_conversation.md)
+      S-WHO-PFA: Psychological first aid: Guide for field workers, p. 5 (who needs immediate advanced support); p. 15 (privacy)
+      https://iris.who.int/handle/10665/44615
+  SOP 2.5 Life events and circumstances (02_initial_conversation.md)
+      S-WHO-DEP: Depressive disorder (depression), fact sheet, sections 'Overview', 'Contributing factors and prevention' and 'Self-care'
+      https://www.who.int/news-room/fact-sheets/detail/depression
+Press any key to continue . . .
